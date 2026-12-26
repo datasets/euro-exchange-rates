@@ -3,7 +3,7 @@ A euro bought $1.07 on 24 December 2026, 9% less than a year before and a third 
 ## What stands out
 
 - **2026 was a bad year for the euro.** Over the 12 months to 24 December it lost 16% against the South Korean won, 14% against the Chinese yuan, 9% against the dollar and 4% against the pound. It gained 5% on the Polish zloty and 9% on the Turkish lira.
-- **It hit its lowest ever against the Swiss franc**, 0.90 on 9 March 2026. In October 2007 a euro bought 1.68 francs.
+- **It hit its lowest ever against the Swiss franc**, 0.90 on 9 March 2026. In October 2007 a euro bought 1.68 francs. The Swiss central bank [held the rate above 1.20](https://www.snb.ch/en/publications/communication/press-releases/2011/pre_20110906) from September 2011 and [let go](https://www.snb.ch/en/publications/communication/press-releases/2015/pre_20150115) in January 2015.
 - **It hit its highest ever against the yen**, 188 on 17 April 2026.
 - **The Turkish lira has collapsed.** A euro bought 9 lira at the end of 2020 and 55 on 24 December 2026.
 - **It has twice been worth less than a dollar**: for most of 2000 to 2002, and on some days between August and November 2022.
