@@ -4,7 +4,7 @@
 python3 scripts/build.py            fetch, save in archive/, build data/
 python3 scripts/build.py --offline  rebuild from archive/
 """
-import csv, io, re, sys, time, urllib.request, zipfile
+import csv, datetime, io, re, sys, time, urllib.request, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 URL = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip'
@@ -28,7 +28,20 @@ for r in rows[1:]:
     days[d] = ['' if v[c] in ('N/A', '') else v[c] for c in cur]
     assert all(x == '' or float(x) > 0 for x in days[d]), d
 D = sorted(days); assert D[0] == '1999-01-04' and len(D) >= 7165 and all(days[D[-1]][cur.index(c)] for c in ('USD', 'JPY', 'GBP', 'CHF', 'CNY')), (D[0], len(D))
-with open(ROOT / 'data' / 'daily.csv', 'w', newline='') as f:
+# Guards against a broken file: stop on a gap, a currency that goes missing, a rate that vanishes, or a jump no quoted currency has made in years
+ENDED = {'BGN', 'CYP', 'EEK', 'HRK', 'LTL', 'LVL', 'MTL', 'ROL', 'RUB', 'SIT', 'SKK', 'TRL'}   # add a currency here when the ECB stops quoting it
+day = datetime.date.fromisoformat
+assert all((day(b) - day(a)).days <= 6 for a, b in zip(D, D[1:])), 'gap between days'
+published = ROOT / 'data' / 'daily.csv'
+old = {r['date']: r for r in csv.DictReader(open(published))} if published.exists() else {}
+seen = {}
+for d in D:
+    for c, x in zip(cur, days[d]):
+        assert x or not old.get(d, {}).get(c), ('rate vanished', d, c)
+        assert x or c in ENDED or d in old, ('no rate', d, c)
+        if x and c in seen and d not in old and old: assert 1 / 1.5 < float(x) / seen[c] < 1.5, ('jump', d, c, seen[c], x)
+        if x: seen[c] = float(x)
+with open(published, 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['date', *cur]); w.writerows([d, *days[d]] for d in D)
 with open(ROOT / 'data' / 'currencies.csv', 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['code', 'currency', 'first_date', 'last_date', 'last_rate', 'lowest_rate', 'lowest_date', 'highest_rate', 'highest_date', 'change_in_euro_value_over_year_pct'])

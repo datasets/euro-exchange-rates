@@ -13,10 +13,10 @@ Page: https://datahub.io/core/euro-exchange-rates
 
 Hook: A euro bought $1.60 at its peak in 2008. On 24 December 2026 it bought $1.07, 9% less than a year before.
 
-One line: The euro against 41 currencies, every working day since 1999.
+One line: The euro against 39 currencies, by working day since 1999.
 
 Post (own channels):
-- In 2007 a euro bought 1.68 Swiss francs. In March 2026 it bought 0.90, the least ever. The euro against 41 currencies, every working day since 1999: https://datahub.io/core/euro-exchange-rates
+- In 2007 a euro bought 1.68 Swiss francs. In March 2026 it bought 0.90, the least up to then. The euro against 39 currencies, by working day since 1999: https://datahub.io/core/euro-exchange-rates
 
 Credit: Source: ECB statistics.
 
@@ -27,7 +27,7 @@ Companion story angle: Why did the euro have such a bad 2026?
 ## bluesky
 
 ```
-In 2007 a euro bought 1.68 Swiss francs. In March 2026 it bought 0.90, the least ever. The euro against 41 currencies, every working day since 1999. {link}
+In 2007 a euro bought 1.68 Swiss francs. In March 2026 it bought 0.90, the least up to then. The euro against 39 currencies, by working day since 1999. {link}
 ```
 
 approve:

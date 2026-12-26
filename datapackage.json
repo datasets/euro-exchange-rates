@@ -1,7 +1,7 @@
 {
   "name": "euro-exchange-rates",
   "title": "Euro Exchange Rates, Daily",
-  "description": "A euro bought $1.60 at its peak in July 2008 and $1.07 on 24 December 2026, 9% less than a year before. The euro's rate against 41 currencies, every working day since it began in 1999.",
+  "description": "A euro bought $1.60 at its peak in July 2008 and $1.07 on 24 December 2026, 9% less than a year before. The euro's rate against 39 currencies, 29 of them still quoted, by working day since 1999.",
   "keywords": [
     "euro exchange rates",
     "ECB exchange rates",
@@ -338,7 +338,7 @@
     {
       "name": "dollar",
       "title": "A euro bought $1.60 at its peak in 2008. In December 2026 it bought $1.07",
-      "description": "US dollars for one euro, each working day. The euro began at $1.18 in January 1999, fell to $0.83 in October 2000 and peaked in July 2008. Below the dashed line a euro is worth less than a dollar, as it last was in November 2022. Over 2026 it lost 9% against the dollar.",
+      "description": "US dollars for one euro, each working day. The euro began at $1.18 in January 1999, fell to $0.83 in October 2000 and peaked in July 2008. Below the dashed line a euro is worth less than a dollar, and up to 24 December 2026 it was last there in November 2022. In the year to that day it lost 9% against the dollar.",
       "resources": [
         "daily"
       ],
@@ -386,7 +386,14 @@
             "encoding": {
               "y": {
                 "datum": 1,
-                "type": "quantitative"
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
               }
             }
           },
@@ -600,8 +607,8 @@
     },
     {
       "name": "franc",
-      "title": "In March 2026 a euro bought 0.90 Swiss francs, the least ever and little more than half its 2007 peak",
-      "description": "Swiss francs for one euro, each working day. From September 2011 the Swiss central bank kept the rate from falling below 1.20. It dropped the cap on 15 January 2015 and the euro lost 14% in a day. It has been worth less than a franc since February 2023.",
+      "title": "In March 2026 a euro bought 0.90 Swiss francs, the least up to then and little more than half its 2007 peak",
+      "description": "Swiss francs for one euro, each working day. From September 2011 the Swiss central bank kept the rate from falling below 1.20. It dropped that minimum on 15 January 2015 and the euro lost 14% in a day. From February 2023 to 24 December 2026 it was worth less than a franc throughout.",
       "resources": [
         "daily"
       ],
@@ -649,7 +656,14 @@
             "encoding": {
               "y": {
                 "datum": 1,
-                "type": "quantitative"
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
               }
             }
           },
@@ -760,7 +774,7 @@
                 "filter": "datum.day == '2015-01-15'"
               },
               {
-                "calculate": "'January 2015: the cap goes'",
+                "calculate": "'January 2015: the minimum goes'",
                 "as": "lab"
               }
             ],
