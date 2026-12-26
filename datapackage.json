@@ -1,0 +1,865 @@
+{
+  "name": "euro-exchange-rates",
+  "title": "Euro Exchange Rates, Daily",
+  "description": "A euro bought $1.60 at its peak in July 2008 and $1.07 on 24 December 2026, 9% less than a year before. The euro's rate against 41 currencies, every working day since it began in 1999.",
+  "keywords": [
+    "euro exchange rates",
+    "ECB exchange rates",
+    "euro to dollar history",
+    "euro to pound history",
+    "EUR USD historical data",
+    "euro reference rates",
+    "currency exchange rate history"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html",
+      "title": "DataHub's compilation is CC BY 4.0. The ECB's figures may be reused free of charge, commercially too, if the source is quoted (\"Source: ECB statistics.\") and the figures are not modified"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Central Bank: Euro foreign exchange reference rates",
+      "path": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "daily",
+    "maxLagDays": 14,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "daily": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "currencies": {
+          "key": "code",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "Units of each currency for one euro, by day",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Working day."
+          },
+          {
+            "name": "USD",
+            "type": "number",
+            "description": "US dollar: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "JPY",
+            "type": "number",
+            "description": "Japanese yen: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "BGN",
+            "type": "number",
+            "description": "Bulgarian lev: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "CYP",
+            "type": "number",
+            "description": "Cypriot pound: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "CZK",
+            "type": "number",
+            "description": "Czech koruna: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "DKK",
+            "type": "number",
+            "description": "Danish krone: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "EEK",
+            "type": "number",
+            "description": "Estonian kroon: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "GBP",
+            "type": "number",
+            "description": "British pound: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "HUF",
+            "type": "number",
+            "description": "Hungarian forint: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "LTL",
+            "type": "number",
+            "description": "Lithuanian litas: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "LVL",
+            "type": "number",
+            "description": "Latvian lats: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "MTL",
+            "type": "number",
+            "description": "Maltese lira: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "PLN",
+            "type": "number",
+            "description": "Polish zloty: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "ROL",
+            "type": "number",
+            "description": "Romanian leu (before July 2005): how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "RON",
+            "type": "number",
+            "description": "Romanian leu: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "SEK",
+            "type": "number",
+            "description": "Swedish krona: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "SIT",
+            "type": "number",
+            "description": "Slovenian tolar: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "SKK",
+            "type": "number",
+            "description": "Slovak koruna: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "CHF",
+            "type": "number",
+            "description": "Swiss franc: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "ISK",
+            "type": "number",
+            "description": "Icelandic krona: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "NOK",
+            "type": "number",
+            "description": "Norwegian krone: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "HRK",
+            "type": "number",
+            "description": "Croatian kuna: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "RUB",
+            "type": "number",
+            "description": "Russian rouble: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "TRL",
+            "type": "number",
+            "description": "Turkish lira (before 2005): how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "TRY",
+            "type": "number",
+            "description": "Turkish lira: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "AUD",
+            "type": "number",
+            "description": "Australian dollar: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "BRL",
+            "type": "number",
+            "description": "Brazilian real: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "CAD",
+            "type": "number",
+            "description": "Canadian dollar: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "CNY",
+            "type": "number",
+            "description": "Chinese yuan: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "HKD",
+            "type": "number",
+            "description": "Hong Kong dollar: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "IDR",
+            "type": "number",
+            "description": "Indonesian rupiah: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "ILS",
+            "type": "number",
+            "description": "Israeli shekel: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "INR",
+            "type": "number",
+            "description": "Indian rupee: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "KRW",
+            "type": "number",
+            "description": "South Korean won: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "MXN",
+            "type": "number",
+            "description": "Mexican peso: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "MYR",
+            "type": "number",
+            "description": "Malaysian ringgit: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "NZD",
+            "type": "number",
+            "description": "New Zealand dollar: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "PHP",
+            "type": "number",
+            "description": "Philippine peso: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "SGD",
+            "type": "number",
+            "description": "Singapore dollar: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "THB",
+            "type": "number",
+            "description": "Thai baht: how many for one euro. Blank where the ECB gave no rate."
+          },
+          {
+            "name": "ZAR",
+            "type": "number",
+            "description": "South African rand: how many for one euro. Blank where the ECB gave no rate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "currencies",
+      "path": "data/currencies.csv",
+      "title": "Currencies: names, dates covered, highest and lowest",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code"
+        ],
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "Three-letter currency code (ISO 4217)."
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "description": "Name of the currency."
+          },
+          {
+            "name": "first_date",
+            "type": "date",
+            "description": "First day with a rate."
+          },
+          {
+            "name": "last_date",
+            "type": "date",
+            "description": "Last day with a rate. Earlier than the others when the country joined the euro, changed its currency or the ECB stopped giving a rate."
+          },
+          {
+            "name": "last_rate",
+            "type": "number",
+            "description": "Rate on that day, units for one euro."
+          },
+          {
+            "name": "lowest_rate",
+            "type": "number",
+            "description": "Fewest units one euro has bought."
+          },
+          {
+            "name": "lowest_date",
+            "type": "date",
+            "description": "Day of the lowest rate."
+          },
+          {
+            "name": "highest_rate",
+            "type": "number",
+            "description": "Most units one euro has bought."
+          },
+          {
+            "name": "highest_date",
+            "type": "date",
+            "description": "Day of the highest rate."
+          },
+          {
+            "name": "change_in_euro_value_over_year_pct",
+            "type": "number",
+            "description": "Change in the euro's value in this currency over the 12 months to the last date, percent. Worked out by us. Blank for currencies that have ended."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "dollar",
+      "title": "A euro bought $1.60 at its peak in 2008. In December 2026 it bought $1.07",
+      "description": "US dollars for one euro, each working day. The euro began at $1.18 in January 1999, fell to $0.83 in October 2000 and peaked in July 2008. Below the dashed line a euro is worth less than a dollar, as it last was in November 2022. Over 2026 it lost 9% against the dollar.",
+      "resources": [
+        "daily"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "filter": "isValid(datum.USD) && datum.USD !== ''"
+          },
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.USD)",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeWidth": 1,
+              "strokeDash": [
+                3,
+                3
+              ]
+            },
+            "encoding": {
+              "y": {
+                "datum": 1,
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "US dollars for one euro",
+                  "tickCount": 6,
+                  "format": "$.1f"
+                },
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "US dollars for one euro",
+                  "format": ".4f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2008-07-15'"
+              },
+              {
+                "calculate": "'July 2008: $1.60'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 8,
+              "dy": -4
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "US dollars for one euro",
+                  "tickCount": 6,
+                  "format": "$.1f"
+                },
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2000-10-26'"
+              },
+              {
+                "calculate": "'October 2000: $0.83'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": -20,
+              "dy": 18
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "US dollars for one euro",
+                  "tickCount": 6,
+                  "format": "$.1f"
+                },
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.2f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5,
+              "dy": 0
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "US dollars for one euro",
+                  "tickCount": 6,
+                  "format": "$.1f"
+                },
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "franc",
+      "title": "In March 2026 a euro bought 0.90 Swiss francs, the least ever and little more than half its 2007 peak",
+      "description": "Swiss francs for one euro, each working day. From September 2011 the Swiss central bank kept the rate from falling below 1.20. It dropped the cap on 15 January 2015 and the euro lost 14% in a day. It has been worth less than a franc since February 2023.",
+      "resources": [
+        "daily"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "filter": "isValid(datum.CHF) && datum.CHF !== ''"
+          },
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.CHF)",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeWidth": 1,
+              "strokeDash": [
+                3,
+                3
+              ]
+            },
+            "encoding": {
+              "y": {
+                "datum": 1,
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Swiss francs for one euro",
+                  "tickCount": 6,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Date",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Swiss francs for one euro",
+                  "format": ".4f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2007-10-12'"
+              },
+              {
+                "calculate": "'October 2007: 1.68'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 8,
+              "dy": -6
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Swiss francs for one euro",
+                  "tickCount": 6,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2015-01-15'"
+              },
+              {
+                "calculate": "'January 2015: the cap goes'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": -20,
+              "dy": 22
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Swiss francs for one euro",
+                  "tickCount": 6,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "format(datum.v,'.2f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5,
+              "dy": 0
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Swiss francs for one euro",
+                  "tickCount": 6,
+                  "format": ".1f"
+                },
+                "scale": {
+                  "domain": [
+                    0.6,
+                    1.8
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
