@@ -774,7 +774,7 @@
                 "filter": "datum.day == '2015-01-15'"
               },
               {
-                "calculate": "'January 2015: the minimum goes'",
+                "calculate": "'2015: minimum ends'",
                 "as": "lab"
               }
             ],
